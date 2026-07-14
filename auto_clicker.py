@@ -19,8 +19,10 @@ import tkinter as tk
 from tkinter import ttk, filedialog
 from pynput import mouse, keyboard
 
+import updater   # in-app self-updater (checks GitHub Releases)
+
 # ── Version (used by the in-app updater / GitHub releases) ────────────────────
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 # ── Config path ──────────────────────────────────────────────────────────────
 if getattr(sys, 'frozen', False):
@@ -254,6 +256,10 @@ class UltimateAutomationPro:
 
         self.delay_entry.bind("<KeyRelease>", lambda e: self.save_config())
         self.limit_entry.bind("<KeyRelease>", lambda e: self.save_config())
+
+        # ── self-update (only active in the packaged .exe) ──────────────────
+        updater.cleanup_old()                                # tidy last update
+        updater.check_for_update(self.root, __version__)     # background check
 
     # ══════════════════════════════════════════════════════════════ BUILD UI ══
 

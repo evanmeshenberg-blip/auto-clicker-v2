@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+venv*/
+
+# PyInstaller build output
+build/
+dist/
+*.manifest
+
+# Runtime-generated user config & logs
+config.json
+automation_pro_config.json
+debug.log
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
